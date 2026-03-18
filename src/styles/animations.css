@@ -1,0 +1,180 @@
+/**
+ * Animaciones AOS personalizadas y optimizadas
+ * Proporciona transiciones suaves y precisas
+ */
+
+/* Optimización de animaciones base */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+}
+
+/* Animaciones de entrada suave */
+[data-aos="fade-in"],
+[data-aos="fade-up"],
+[data-aos="fade-down"],
+[data-aos="fade-left"],
+[data-aos="fade-right"] {
+  opacity: 0;
+}
+
+[data-aos="fade-up"].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-aos="fade-up"] {
+  transform: translateY(30px);
+}
+
+[data-aos="fade-down"].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-aos="fade-down"] {
+  transform: translateY(-30px);
+}
+
+[data-aos="fade-left"].aos-animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-aos="fade-left"] {
+  transform: translateX(-30px);
+}
+
+[data-aos="fade-right"].aos-animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-aos="fade-right"] {
+  transform: translateX(30px);
+}
+
+/* Zoom suave */
+[data-aos="zoom-in"] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+[data-aos="zoom-in"].aos-animate {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Rotación suave */
+[data-aos="rotate-in"] {
+  opacity: 0;
+  transform: rotate(-5deg) scale(0.98);
+}
+
+[data-aos="rotate-in"].aos-animate {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Bounce mejorado */
+[data-aos="bounce"] {
+  opacity: 0;
+  animation: custom-bounce 0.6s ease-out;
+}
+
+[data-aos="bounce"].aos-animate {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes custom-bounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse suave para cargas */
+[data-aos="pulse"] {
+  opacity: 0.7;
+  animation: custom-pulse 2s ease-in-out infinite;
+}
+
+@keyframes custom-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* Animaciones de flip */
+[data-aos="flip-left"] {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(45deg);
+}
+
+[data-aos="flip-left"].aos-animate {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0);
+}
+
+/* Optimización para desktop */
+@media (min-width: 769px) {
+  [data-aos] {
+    transition-duration: 0.8s;
+  }
+}
+
+/* Optimización para móvil */
+@media (max-width: 768px) {
+  [data-aos] {
+    transition-duration: 0.6s !important;
+  }
+  
+  /* Reducir distancia de animación en móvil */
+  [data-aos="fade-up"] {
+    transform: translateY(20px);
+  }
+  
+  [data-aos="fade-down"] {
+    transform: translateY(-20px);
+  }
+  
+  [data-aos="fade-left"] {
+    transform: translateX(-20px);
+  }
+  
+  [data-aos="fade-right"] {
+    transform: translateX(20px);
+  }
+}
+
+/* Reducir animaciones en preferencia de usuario */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos],
+  [data-aos].aos-animate {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
